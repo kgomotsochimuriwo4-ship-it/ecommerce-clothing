@@ -1,0 +1,112 @@
+ {% load static %} 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>StyleWear - Home</title>
+    <link rel="stylesheet" href="flavour_foundry/static/style.css">
+</head>
+<body>
+<style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-image:url(https://wallpaperaccess.com/full/8972406.jpg) ;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    align-items: center;
+    align-items: center;
+    background: #21098d;
+    padding: 15px 40px;
+}
+
+.logo {
+    color: #15c032;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+}
+
+.navbar ul li {
+    margin-left: 20px;
+}
+
+.navbar ul li a {
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.navbar ul li a:hover {
+    color: #ff4d4d;
+}
+
+/* HERO */
+.hero {
+    height: 90vh;
+    background: url('https://images.unsplash.com/photo-1521335629791-ce4aec67dd47') no-repeat center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-text {
+    text-align: center;
+    color: white;
+    background: rgba(82, 90, 84, 0.5);
+    padding: 30px;
+    border-radius: 10px;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: #ff4d4d;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+/* FEATURES */
+.features {
+    display: flex;
+    justify-content: space-around;
+    padding: 40px;
+    background: white;
+}
+
+.feature {
+    text-align: center;
+}
+
+</style>
+
+<nav>
+    <h1 style="font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;color: azure;">StyleWear</h1>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        
+    </ul>
+</nav>
+
+<section class="hero">
+    <div class="hero-text">
+        <h1>Welcome to StyleWear</h1>
+        <p>Trendy clothes made just for you</p>
+        <a href="./product _form.html" class="btn">Start Shopping</a>
+    </div>
+</section>
+
+</body>
+</html>
