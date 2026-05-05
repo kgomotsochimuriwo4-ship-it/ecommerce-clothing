@@ -1,197 +1,315 @@
-{% load static %} 
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Shop - StyleWear</title>
-    <link rel="stylesheet" href="flavour_foundry/static/style.css">
-</head>
+<meta charset="UTF-8">
+<title>Shop - StyleWear</title>
+
 <style>
-
-
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
 }
 
 body {
-    font-family: 'Segoe UI', sans-serif;
-    background-color:grey;
+    background-color: #ccc;
 }
 
 /* NAVBAR */
-.navbar {
+nav {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    background: #111;
-    padding: 15px 40px;
+    padding: 15px 50px;
+    background: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
 }
 
-.logo {
-    color: #fff;
-}
-
-.navbar ul {
-    list-style: none;
+nav ul {
     display: flex;
+    list-style: none;
 }
 
-.navbar ul li {
+nav ul li {
     margin-left: 20px;
 }
 
-.navbar ul li a {
-    color: white;
+nav ul li a {
     text-decoration: none;
-    transition: 0.3s;
+    color: black;
 }
 
-.navbar ul li a:hover {
-    color: #ff4d4d;
-}
-
-/* HERO */
-.hero {
-    height: 90vh;
-    background: url('https://images.unsplash.com/photo-1521335629791-ce4aec67dd47') no-repeat center/cover;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.hero-text {
-    text-align: center;
-    color: white;
-    background: rgba(0,0,0,0.5);
-    padding: 30px;
-    border-radius: 10px;
-}
-* FEATURES */
-.features {
-    display: flex;
-    justify-content: space-around;
-    padding: 40px;
-    background: white;
-}
-
-.feature {
-    text-align: center;
-}
-
-/* SHOP */
-.shop {
-    padding: 40px;
+/* SHOP SECTION */
+.products {
+    padding: 50px;
     text-align: center;
 }
 
 .product-grid {
     display: flex;
-    flex-wrap: wrap; /* allows items to move to next row */
+    flex-wrap: wrap;
     justify-content: center;
-    gap: 20px;
+    gap: 25px;
 }
 
+/* CARD */
 .card {
-    width: 200px; /* controls size so they fit side by side */
+    width: 220px;
     background: white;
-    padding: 15px;
     border-radius: 10px;
-    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: 0.3s;
 }
+
+.card:hover {
+    transform: scale(1.05);
+}
+
 .card img {
     width: 100%;
-    height: 200px;
+    height: 250px;
     object-fit: cover;
 }
-</style>
 
+.card-content {
+    padding: 15px;
+}
+
+.price {
+    color: red;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background: black;
+    color: white;
+    border: none;
+}
+
+button:hover {
+    background: red;
+}
+
+
+
+
+.search {
+    padding: 7px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+.like {
+   width: 100%;
+    padding: 10px;
+    background: black;
+    color: white;
+    border: none;
+}
+.badge {
+    position: absolute;
+    background: red;
+    color: white;
+    padding: 5px;
+    font-size: 12px;
+}
+.card {
+    position: relative;
+}
+.card:hover img {
+    transform: scale(1.1);
+}
+
+.card img {
+    transition: 0.3s;
+}
+@media (max-width: 600px) {
+    nav {
+        flex-direction: column;
+    }
+
+    .hero-content h1 {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
 
 <body>
 
 <nav>
+    <input type="text" placeholder="Search clothes..." class="search">
     <h2>StyleWear</h2>
     <ul>
         <li><a href="index.html">Home</a></li>
-        <li><a href="shop.html">Shop</a></li>
     </ul>
+    <li><a href="#">Cart </a></li>
 </nav>
 
 <section class="products">
-    <h1>Our Clothes</h1>
-<
+    <h1 style="color:white;"> Clothes On Sale</h1>
+    
+
     <div class="product-grid">
 
+        <!-- MANY PRODUCTS -->
         <div class="card">
-            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab" style="height: 350; width: 350;">
-            <h3>T-Shirt</h3>
-            <p>$20</p>
-            <button>Buy</button>
+            <span class="badge">SALE</span>
+            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab">
+            <div class="card-content">
+                <h3>T-Shirt</h3>
+                                <button class="like">LIKE</button>
+                <p class="price">$20</p>
+
+                <button>Buy</button>
+            </div>
         </div>
 
         <div class="card">
-            <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246" style= "height : 350; width:350;">
-            <h3>Jacket</h3>
-            <p>$50</p>
-            <button>Buy</button>
+            <span class="badge">SALE</span>
+            <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246">
+            <div class="card-content">
+                <h3>JEANS</h3>
+                <button class="like">LIKE</button>
+                <p class="price">$50</p>
+                
+                <button>Buy</button>
+            </div>
         </div>
 
         <div class="card">
-            <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f" style="height: 350; width: 350;">
-            <h3>Dress</h3>
-            <p>$60</p>
-            <button>Buy</button>
+            <span class="badge">SALE</span>
+            <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f">
+            <div class="card-content">
+                <h3>Dress</h3>
+            <button class="like">LIKE</button>
+                <p class="price">$70</p>
+                
+                <button>Buy</button>
+            </div>
         </div>
 
         <div class="card">
-            <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b" style="height: 350;width: 350;">
-            <h3>Hoodie</h3>
-            <p>$35</p>
-            <button>Buy</button>
+            <span class="badge">SALE</span>
+            <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b">
+            <div class="card-content">
+                <h3>Hoodie</h3>
+                <button class="like">LIKE</button>
+                <p class="price">$35</p>
+                
+                <button>Buy</button>
+            </div>
         </div>
 
+        <div class="card">
+            <span class="badge">SALE</span>
+            <img src="https://images.unsplash.com/photo-1520975916090-3105956dac38">
+            <div class="card-content">
+                <h3>Jacket</h3>
+            <button class="like">LIKE</button>
+                <p class="price">$40</p>
+                
+                <button>Buy</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <span class="badge">SALE</span>
+            <img src="https://tse4.mm.bing.net/th/id/OIP.gmxh_mBqld_KgTEsfKFjXwHaJ4?o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3">
+            <div class="card-content">
+                <h3>Summer Top</h3>
+                <button class="like">LIKE</button>
+                <p class="price">$25</p>
+                
+                <button>Buy</button>
+            
+            </div>
+        </div>
+ <div class="card">
+            <span class="badge">SALE</span>
+            <img src="https://th.bing.com/th/id/OIP.bddqt7ySbCf-k6YJi7k7fgHaJh?o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3">
+            <div class="card-content">
+                <h3>SHORTS</h3>
+                <button class="like">LIKE</button>
+                <p class="price">$20</p>
+                
+                <button>Buy</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <span class="badge">SALE</span>
+            <img src="https://tse3.mm.bing.net/th/id/OIP.mvpUuUAa_Ydz_x816V6Z1wHaHa?rs=1&pid=ImgDetMain&o=7&rm=3">
+            <div class="card-content">
+                <h3>TOPS</h3>
+                <button class="like">LIKE</button>
+                <p class="price">$50</p>
+    
+                <button>Buy</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <span class="badge">SALE</span>
+            <img src="https://th.bing.com/th/id/OIP.AjTAmDesxj_ACb-tptgEMgHaLG?w=202&h=302&c=7&r=0&o=5&pid=1.7">
+            <div class="card-content">
+                <h3>SKIRTS</h3>
+            <button class="like">LIKE</button>
+                <p class="price">$70</p>
+                
+                <button>Buy</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <span class="badge">SALE</span>
+            <img src="https://th.bing.com/th/id/OIP.CgMg61pz1S6OphYEkVV0qQHaL0?w=197&h=315&c=7&r=0&o=5&pid=1.7">
+            <div class="card-content">
+                <h3> MINI SKIRT</h3>
+                <button class="like">LIKE</button>
+                <p class="price">$35</p>
+                
+                <button>Buy</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <span class="badge">SALE</span>
+            <img src="https://i.pinimg.com/736x/47/aa/4c/47aa4c837b17013d052725106b629fd7.jpg">
+            <div class="card-content">
+                <h3>suits</h3>
+            <button class="like">LIKE</button>
+                <p class="price">$40</p>
+                
+                <button>Buy</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <span class="badge">SALE</span>
+            <img src="https://tse2.mm.bing.net/th/id/OIP.G_frJf5xqGcWtdaVuee_5wHaM9?rs=1&pid=ImgDetMain&o=7&rm=3">
+            <div class="card-content">
+                <h3>women suit
+                
+                </h3>
+                <button class="like">LIKE</button>
+                <p class="price">$25</p>
+                
+                <button>Buy</button>
+             </div>
+        </div>
     </div>
+    <div class="filters">
+    <button>All</button>
+    <button>Men</button>
+    <button>Women</button>
+    <button>Hoodies</button>
+</div>
+    
 </section>
-
-
-
-<section class="products">
-    <h1>Our Clothes</h1>
-<
-    <div class="product-grid">
-
-        <div class="card">
-            <img src="https://tse1.mm.bing.net/th/id/OIP.MNDebV3hSodZuzR7jV92oAAAAA?rs=1&pid=ImgDetMain&o=7&rm=3" style="height: 350; width: 350;">
-            <h3>dress</h3>
-            <p>$20</p>
-            <button>Buy</button>
-        </div>
-
-        <div class="card">
-            <img src="https://th.bing.com/th/id/OIP.CmUIOHbOQcV0Wn_rMTmhQQHaF7?o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3" style= "height : 350; width:350;">
-            <h3>shorts</h3>
-            <p>$50</p>
-            <button>Buy</button>
-        </div>
-
-        <div class="card">
-            <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f" style="height: 350; width: 350;">
-            <h3>Dress</h3>
-            <p>$60</p>
-            <button>Buy</button>
-        </div>
-
-        <div class="card">
-            <img src="https://tse2.mm.bing.net/th/id/OIP.HEFEUTSui9p4YE7jOQaz_AHaF7?o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3" style="height: 350;width: 350;">
-            <h3>jeans</h3>
-            <p>$35</p>
-            <button>Buy</button>
-        </div>
-
-    </div>
-</section>
-
 
 </body>
 </html>

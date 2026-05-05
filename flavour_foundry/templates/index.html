@@ -1,57 +1,52 @@
- {% load static %} 
+  
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>StyleWear - Home</title>
-    <link rel="stylesheet" href="flavour_foundry/static/style.css">
-</head>
-<body>
+<meta charset="UTF-8">
+<title>StyleWear</title>
+
 <style>
-    * {
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
 }
 
 body {
-    font-family: 'Segoe UI', sans-serif;
-    background-image:url(https://wallpaperaccess.com/full/8972406.jpg) ;
+    background-image: url(https://tse4.mm.bing.net/th/id/OIP.5gbIMFP88nvUbfAD_LKryQHaE7?rs=1&pid=ImgDetMain&o=7&rm=3);
 }
 
 /* NAVBAR */
-.navbar {
+nav {
     display: flex;
+    justify-content: space-between;
     align-items: center;
-    align-items: center;
-    background: #21098d;
-    padding: 15px 40px;
+    padding: 15px 50px;
+    background: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
 }
 
-.logo {
-    color: #15c032;
+nav h2 {
+    font-weight: bold;
 }
 
-.navbar ul {
+nav ul {
+    display: flex;
     list-style: none;
-    display: flex;
 }
 
-.navbar ul li {
-    margin-left: 20px;
+nav ul li {
+    margin-left: 25px;
 }
 
-.navbar ul li a {
-    color: white;
+nav ul li a {
     text-decoration: none;
-    transition: 0.3s;
+    color: black;
+    font-weight: 500;
 }
 
-.navbar ul li a:hover {
-    color: #ff4d4d;
-}
-
-/* HERO */
+/* HERO SECTION */
 .hero {
     height: 90vh;
     background: url('https://images.unsplash.com/photo-1521335629791-ce4aec67dd47') no-repeat center/cover;
@@ -60,53 +55,184 @@ body {
     justify-content: center;
 }
 
-.hero-text {
+.hero-content {
     text-align: center;
     color: white;
-    background: rgba(82, 90, 84, 0.5);
-    padding: 30px;
+    background: rgba(0,0,0,0.6);
+    padding: 40px;
     border-radius: 10px;
+}
+
+.hero-content h1 {
+    font-size: 50px;
+}
+
+.hero-content p {
+    margin-top: 10px;
 }
 
 .btn {
     display: inline-block;
-    margin-top: 15px;
-    padding: 10px 20px;
-    background: #ff4d4d;
+    margin-top: 20px;
+    padding: 12px 25px;
+    background: black;
     color: white;
     text-decoration: none;
     border-radius: 5px;
 }
 
-/* FEATURES */
-.features {
-    display: flex;
-    justify-content: space-around;
-    padding: 40px;
-    background: white;
-}
-
-.feature {
+/* PRODUCTS */
+.products {
+    padding: 50px;
     text-align: center;
 }
 
-</style>
+.products h2 {
+    margin-bottom: 30px;
+}
 
+.products {
+    padding: 50px;
+    text-align: center;
+    background: #fff;
+    margin: 40px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+.product-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+}
+
+.card {
+    width: 220px;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 15px;
+}
+
+.card h3 {
+    font-size: 18px;
+}
+
+.price {
+    color: red;
+    margin: 10px 0;
+    font-weight: bold;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background: black;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background: red;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: black;
+    color: white;
+    margin-top: 40px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
 <nav>
-    <h1 style="font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;color: azure;">StyleWear</h1>
+    <h2>StyleWear</h2>
     <ul>
-        <li><a href="index.html">Home</a></li>
-        
+        <li><a href="#">Home</a></li>
+        <li><a href="#shop">Shop</a></li>
     </ul>
 </nav>
 
-<section class="hero">
-    <div class="hero-text">
-        <h1>Welcome to StyleWear</h1>
-        <p>Trendy clothes made just for you</p>
+<!-- HERO -->
+<section class="hero"st>
+    <div class="hero-content">
+        <h1>New Season Collection</h1>
+        <p>Upgrade your wardrobe today</p>
         <a href="./product _form.html" class="btn">Start Shopping</a>
     </div>
 </section>
+
+<!-- PRODUCTS -->
+<section id="shop" class="products">
+    <h2>Trending Now</h2>
+
+    <div class="product-grid">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab">
+            <div class="card-content">
+                <h3>Classic T-Shirt</h3>
+                <p class="price">$20</p>
+                <button>Buy Now</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246">
+            <div class="card-content">
+                <h3>Denim Jacket</h3>
+                <p class="price">$55</p>
+                <button>Buy Now</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f">
+            <div class="card-content">
+                <h3>Elegant Dress</h3>
+                <p class="price">$70</p>
+                <button>Buy Now</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b">
+            <div class="card-content">
+                <h3>Hoodie</h3>
+                <p class="price">$35</p>
+                <button>Buy Now</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 StyleWear | All Rights Reserved</p>
+</footer>
 
 </body>
 </html>
